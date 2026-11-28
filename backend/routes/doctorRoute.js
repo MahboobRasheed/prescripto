@@ -1,0 +1,33 @@
+import express from 'express';
+import {
+  doctorList,
+  getDoctorSlots,
+  getDoctorReviews,
+  loginDoctor,
+  getDoctorDashboard,
+  getDoctorAppointments,
+  completeDoctorAppointment,
+  cancelDoctorAppointment,
+  getDoctorProfile,
+  updateDoctorProfile,
+} from '../controllers/doctorController.js';
+import authDoctor from '../middlewares/authDoctor.js';
+
+const doctorRouter = express.Router();
+
+// Public routes
+doctorRouter.get('/list', doctorList);
+doctorRouter.get('/get-slots/:id', getDoctorSlots);
+
+// Doctor portal routes (declared before '/:id/reviews' so fixed paths always win)
+doctorRouter.post('/login', loginDoctor);
+doctorRouter.get('/dashboard', authDoctor, getDoctorDashboard);
+doctorRouter.get('/appointments', authDoctor, getDoctorAppointments);
+doctorRouter.patch('/appointments/:id/complete', authDoctor, completeDoctorAppointment);
+doctorRouter.patch('/appointments/:id/cancel', authDoctor, cancelDoctorAppointment);
+doctorRouter.get('/profile', authDoctor, getDoctorProfile);
+doctorRouter.patch('/profile', authDoctor, updateDoctorProfile);
+
+doctorRouter.get('/:id/reviews', getDoctorReviews);
+
+export default doctorRouter;
